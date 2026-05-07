@@ -18,6 +18,7 @@
           librosa
           speechrecognition
           pyaudio
+          pillow
           sqlalchemy
           pandas
           matplotlib
@@ -39,6 +40,7 @@
 
           packages = [
             pythonEnv
+            pkgs.tk
             pkgs.libGL
             pkgs.libGLU
             pkgs.glib
@@ -46,10 +48,12 @@
             pkgs.ffmpeg
             pkgs.stdenv.cc.cc.lib
             pkgs.git
+            pkgs.ruff
           ];
 
           shellHook = ''
             export LD_LIBRARY_PATH="${pkgs.lib.makeLibraryPath [
+              pkgs.tk
               pkgs.libGL
               pkgs.libGLU
               pkgs.glib
@@ -70,6 +74,7 @@
             python -c "import torch"        2>/dev/null || MISSING="$MISSING torch torchaudio"
             python -c "import transformers" 2>/dev/null || MISSING="$MISSING transformers"
             python -c "import deepface"     2>/dev/null || MISSING="$MISSING deepface"
+            python -c "import tf_keras"     2>/dev/null || MISSING="$MISSING tf-keras"
 
             if [ -n "$MISSING" ]; then
               echo "classense: instalando via pip:$MISSING"
@@ -85,5 +90,5 @@
           '';
         };
       });
-}
 
+}
